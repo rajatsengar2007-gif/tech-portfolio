@@ -31,25 +31,27 @@ export const portfolio = {
   },
 };
 
-export const skills = [
-  { title: "Practicing now", items: [
-    { name: "C Programming", detail: "Syntax, control flow, and functions" },
-    { name: "Programming Fundamentals", detail: "Breaking problems into smaller steps" },
-  ] },
-  { title: "Exploring next", items: [
-    { name: "Python", detail: "Language basics and scripting" },
-    { name: "Artificial Intelligence & Machine Learning", detail: "Introductory concepts and applications" },
-  ] },
-];
+export const learning = {
+  c: {
+    title: "C programming",
+    status: "Currently practicing",
+    description: "I’m working through small programs to understand control flow and break problems into smaller steps. These are topics on my learning path.",
+    topics: ["Structures", "Pointers", "Arrays", "Functions", "File handling"],
+  },
+  python: {
+    title: "Python",
+    status: "Learning next",
+    description: "My next step is to get comfortable with Python syntax and use it to write small scripts.",
+  },
+  future: {
+    title: "AI & Machine Learning",
+    status: "Future career direction",
+    description: "I want to explore the foundations of AI and machine learning, then apply what I learn in a small experiment.",
+  },
+};
 
 export const projects: Project[] = [
   { title: "C programming project", description: "A space for a C project, its source code, and a walkthrough.", tags: ["C", "Fundamentals"], theme: "blue" },
   { title: "Python project", description: "A space for a Python project that explores scripting or automation.", tags: ["Python", "Scripting"], theme: "violet" },
   { title: "AI & ML project", description: "A space for an introductory AI or machine learning experiment.", tags: ["AI", "Machine Learning"], theme: "teal" },
-];
-
-export const journey = [
-  { title: "Build a foundation in C", status: "Practicing", description: "Work through small programs to get comfortable with core programming concepts." },
-  { title: "Explore Python", status: "Exploring", description: "Get familiar with Python syntax and how it can be used to write scripts." },
-  { title: "Study the basics of AI and ML", status: "Exploring", description: "Learn foundational concepts before applying them to a small experiment." },
 ];

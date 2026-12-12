@@ -1,10 +1,18 @@
 "use client";
 
 import { ArrowUpRight, Copy } from "lucide-react";
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 
 export function ContactForm({ email }: { email: string }) {
   const [status, setStatus] = useState("");
+  const controls = useRef<HTMLFieldSetElement>(null);
+  const fallback = useRef<HTMLParagraphElement>(null);
+
+  useEffect(() => {
+    if (controls.current) controls.current.disabled = false;
+    if (fallback.current) fallback.current.hidden = true;
+  }, []);
+
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const fields = new FormData(event.currentTarget);
@@ -37,17 +45,20 @@ export function ContactForm({ email }: { email: string }) {
   }
 
   return <form className="contact-form glass" onSubmit={handleSubmit}>
-    <div className="form-row">
-      <label>Name<input name="name" autoComplete="name" required maxLength={100} placeholder="Your name" /></label>
-      <label>Email<input name="reply" type="email" autoComplete="email" required maxLength={254} placeholder="Your email address" /></label>
-    </div>
-    <label>Subject<input name="subject" required maxLength={120} placeholder="What’s on your mind?" /></label>
-    <label>Message<textarea name="message" rows={4} required maxLength={1800} placeholder="Write your message…" /></label>
-    {!email && <p className="form-note">Email is pending. You can copy your draft or use the GitHub profile to connect.</p>}
-    <div className="flex flex-wrap gap-2">
-      {email && <button className="button primary" type="submit">Open email draft <ArrowUpRight size={17} /></button>}
-      <button className={`button ${email ? "secondary" : "primary"}`} type="submit" value="copy">Copy message draft <Copy size={16} /></button>
-    </div>
-    <p className="form-status" role="status">{status}</p>
+    <fieldset ref={controls} className="contents" disabled>
+      <div className="form-row">
+        <label>Name<input name="name" autoComplete="name" required maxLength={100} placeholder="Your name" /></label>
+        <label>Email<input name="reply" type="email" autoComplete="email" required maxLength={254} placeholder="Your email address" /></label>
+      </div>
+      <label>Subject<input name="subject" required maxLength={120} placeholder="What’s on your mind?" /></label>
+      <label>Message<textarea name="message" rows={4} required maxLength={1800} placeholder="Write your message…" /></label>
+      {!email && <p className="form-note">Email is pending. You can copy your draft or use the GitHub profile to connect.</p>}
+      <div className="flex flex-wrap gap-2">
+        {email && <button className="button primary" type="submit">Open email draft <ArrowUpRight size={17} /></button>}
+        <button className={`button ${email ? "secondary" : "primary"}`} type="submit" value="copy">Copy message draft <Copy size={16} /></button>
+      </div>
+      <p className="form-status" role="status">{status}</p>
+    </fieldset>
+    <p ref={fallback} className="form-note">If the form is unavailable, use the contact links above.</p>
   </form>;
 }
